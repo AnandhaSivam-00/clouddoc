@@ -1,0 +1,836 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --lime-green: rgba(163, 230, 53, 1);
+  --cyan: rgba(0, 188, 212, 1);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #030213;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+/* ============================================================================
+   CENTRALIZED THEME SYSTEM
+   ============================================================================
+   All theme colors are now managed in frontend/src/styles/theme.ts
+   Change colors there to update the entire website
+   Theme is applied dynamically via CSS variables
+   ============================================================================ */
+
+:root {
+  /* Theme colors - set dynamically by theme.ts */
+  --theme-primary: #10b981;
+  --theme-primary-light: #34d399;
+  --theme-primary-dark: #059669;
+  --theme-primary-rgb: 16, 185, 129;
+  --theme-accent: #10b981;
+  
+  --theme-bg-page: #0a0f0a;
+  --theme-bg-card: #0f1a12;
+  --theme-bg-secondary: #1a2e23;
+  
+  --theme-text-primary: #e0f2e9;
+  --theme-text-secondary: #9ca3af;
+  --theme-text-accent: #10b981;
+  
+  --theme-border-primary: rgba(16, 185, 129, 0.2);
+  --theme-border-secondary: rgba(255, 255, 255, 0.1);
+  
+  --theme-gradient-from: #10b981;
+  --theme-gradient-to: #14b8a6;
+  
+  --theme-shadow: 0 10px 40px -10px #10b981;
+  --theme-shadow-sm: 0 4px 15px -3px #10b981;
+  --theme-shadow-lg: 0 20px 60px -15px #10b981;
+}
+
+/* Dark mode uses theme variables */
+.dark {
+  --background: var(--theme-bg-page);
+  --foreground: var(--theme-text-primary);
+  --card: var(--theme-bg-card);
+  --card-foreground: var(--theme-text-primary);
+  --popover: var(--theme-bg-card);
+  --popover-foreground: var(--theme-text-primary);
+  --primary: var(--theme-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--theme-bg-secondary);
+  --secondary-foreground: var(--theme-text-primary);
+  --muted: var(--theme-bg-secondary);
+  --muted-foreground: var(--theme-text-secondary);
+  --accent: var(--theme-bg-secondary);
+  --accent-foreground: var(--theme-primary);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: var(--theme-border-primary);
+  --input: var(--theme-border-primary);
+  --ring: var(--theme-primary);
+  --sidebar: var(--theme-bg-card);
+  --sidebar-foreground: var(--theme-text-primary);
+  --sidebar-primary: var(--theme-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--theme-bg-secondary);
+  --sidebar-accent-foreground: var(--theme-text-primary);
+  --sidebar-border: var(--theme-border-primary);
+  --sidebar-ring: var(--theme-primary);
+}
+
+/* ============================================================================
+   GLOBAL THEME OVERRIDES - Override all hardcoded colors
+   ============================================================================ */
+
+/* Override hardcoded page backgrounds - IMPORTANT! */
+.bg-\[\#0a0a0f\],
+.bg-\[\#0f0f1a\],
+.bg-gradient-to-br.from-\[\#0a0a0f\] {
+  background-color: var(--theme-bg-page) !important;
+}
+
+/* Override hardcoded card backgrounds - IMPORTANT! */
+.bg-\[\#1a1a2e\],
+.bg-\[\#16213e\],
+.bg-\[\#0f1a12\] {
+  background-color: var(--theme-bg-card) !important;
+}
+
+/* Override with opacity - IMPORTANT! */
+.bg-\[\#1a1a2e\]\/90,
+.bg-\[\#1a1a2e\]\/80,
+.bg-\[\#1a1a2e\]\/60,
+.bg-\[\#1a1a2e\]\/50 {
+  background-color: var(--theme-bg-card) !important;
+  opacity: 0.9;
+}
+
+.bg-\[\#0a0a0f\]\/95,
+.bg-\[\#0a0a0f\]\/50,
+.bg-\[\#0a0a0f\]\/30 {
+  background-color: var(--theme-bg-page) !important;
+  opacity: 0.95;
+}
+
+/* Override Select components - IMPORTANT! */
+.bg-\[\#1a1a2e\].border-white\/10 {
+  background-color: var(--theme-bg-card) !important;
+}
+
+/* Override gradients - IMPORTANT! */
+.from-\[\#0a0a0f\] {
+  --tw-gradient-from: var(--theme-bg-page) !important;
+}
+
+.via-\[\#0f0f1a\] {
+  --tw-gradient-stops: var(--tw-gradient-from), var(--theme-bg-card), var(--tw-gradient-to) !important;
+}
+
+.to-\[\#0a0a0f\] {
+  --tw-gradient-to: var(--theme-bg-page) !important;
+}
+
+/* Additional overrides with data-theme attribute */
+[data-theme] .bg-\[\#0a0a0f\],
+[data-theme] .bg-\[\#0f0f1a\],
+[data-theme] .bg-gradient-to-br.from-\[\#0a0a0f\] {
+  background-color: var(--theme-bg-page) !important;
+}
+
+[data-theme] .bg-\[\#1a1a2e\],
+[data-theme] .bg-\[\#16213e\],
+[data-theme] .bg-\[\#0f1a12\] {
+  background-color: var(--theme-bg-card) !important;
+}
+
+[data-theme] .bg-\[\#1a1a2e\]\/90,
+[data-theme] .bg-\[\#1a1a2e\]\/80,
+[data-theme] .bg-\[\#1a1a2e\]\/60,
+[data-theme] .bg-\[\#1a1a2e\]\/50 {
+  background-color: var(--theme-bg-card) !important;
+}
+
+[data-theme] .bg-\[\#0a0a0f\]\/95,
+[data-theme] .bg-\[\#0a0a0f\]\/50,
+[data-theme] .bg-\[\#0a0a0f\]\/30 {
+  background-color: var(--theme-bg-page) !important;
+}
+
+[data-theme] .bg-\[\#1a1a2e\].border-white\/10 {
+  background-color: var(--theme-bg-card) !important;
+}
+
+[data-theme] .from-\[\#0a0a0f\] {
+  --tw-gradient-from: var(--theme-bg-page) !important;
+}
+
+[data-theme] .via-\[\#0f0f1a\] {
+  --tw-gradient-stops: var(--tw-gradient-from), var(--theme-bg-card), var(--tw-gradient-to) !important;
+}
+
+[data-theme] .to-\[\#0a0a0f\] {
+  --tw-gradient-to: var(--theme-bg-page) !important;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: var(--theme-bg-page) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Override any hardcoded backgrounds */
+  #root {
+    background-color: var(--theme-bg-page) !important;
+  }
+  
+  /* Force theme backgrounds on main containers */
+  [data-theme] #root > div {
+    background-color: var(--theme-bg-page) !important;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 2px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground), transparent 80%);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklch, var(--muted-foreground), transparent 60%);
+  }
+
+  /* Theme Color Utilities */
+  .bg-theme-primary {
+    background-color: var(--theme-primary) !important;
+  }
+  
+  .bg-theme-primary-light {
+    background-color: var(--theme-primary-light) !important;
+  }
+  
+  .bg-theme-primary-dark {
+    background-color: var(--theme-primary-dark) !important;
+  }
+  
+  .text-theme-primary {
+    color: var(--theme-primary) !important;
+  }
+  
+  .text-theme-primary-light {
+    color: var(--theme-primary-light) !important;
+  }
+  
+  .border-theme-primary {
+    border-color: var(--theme-primary) !important;
+  }
+  
+  .shadow-theme-primary {
+    box-shadow: 0 10px 40px -10px var(--theme-primary) !important;
+  }
+  
+  .bg-theme-gradient {
+    background: linear-gradient(to right, var(--theme-gradient-from), var(--theme-gradient-to)) !important;
+  }
+  
+  .bg-theme-accent {
+    background-color: var(--theme-accent) !important;
+  }
+  
+  .text-theme-accent {
+    color: var(--theme-accent) !important;
+  }
+  
+  .border-theme-accent {
+    border-color: var(--theme-accent) !important;
+  }
+  
+  /* Hover states */
+  .hover\:bg-theme-primary:hover {
+    background-color: var(--theme-primary) !important;
+  }
+  
+  .hover\:bg-theme-primary-dark:hover {
+    background-color: var(--theme-primary-dark) !important;
+  }
+  
+  .hover\:text-theme-primary:hover {
+    color: var(--theme-primary) !important;
+  }
+  
+  .hover\:border-theme-primary:hover {
+    border-color: var(--theme-primary) !important;
+  }
+  
+  /* Opacity variants */
+  .bg-theme-primary\/10 {
+    background-color: rgba(var(--theme-primary-rgb), 0.1) !important;
+  }
+  
+  .bg-theme-primary\/20 {
+    background-color: rgba(var(--theme-primary-rgb), 0.2) !important;
+  }
+  
+  .bg-theme-primary\/30 {
+    background-color: rgba(var(--theme-primary-rgb), 0.3) !important;
+  }
+  
+  .border-theme-primary\/20 {
+    border-color: rgba(var(--theme-primary-rgb), 0.2) !important;
+  }
+  
+  .border-theme-primary\/30 {
+    border-color: rgba(var(--theme-primary-rgb), 0.3) !important;
+  }
+  
+  /* Override hardcoded backgrounds */
+  [data-theme] .bg-\[\#0a0a0f\],
+  [data-theme] .bg-\[\#0f0f1a\] {
+    background-color: var(--theme-bg-page) !important;
+  }
+  
+  [data-theme] .bg-\[\#1a1a2e\] {
+    background-color: var(--theme-bg-card) !important;
+  }
+  
+  /* Gradient backgrounds */
+  [data-theme] .bg-gradient-to-br.from-\[\#0a0a0f\] {
+    --tw-gradient-from: var(--theme-bg-page) !important;
+  }
+  
+  /* Override orange gradients to use theme colors */
+  [data-theme] .from-orange-500,
+  [data-theme] .from-orange-200 {
+    --tw-gradient-from: var(--theme-primary) !important;
+    --tw-gradient-to: rgb(255 255 255 / 0) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+  
+  [data-theme] .to-orange-600 {
+    --tw-gradient-to: var(--theme-primary-dark) !important;
+  }
+  
+  [data-theme] .bg-gradient-to-br.from-orange-500,
+  [data-theme] .bg-gradient-to-br.from-orange-200 {
+    background-image: linear-gradient(to bottom right, var(--theme-primary), var(--theme-primary-dark)) !important;
+  }
+  
+  /* Override purple gradients to use theme colors */
+  [data-theme] .from-purple-500,
+  [data-theme] .from-purple-400 {
+    --tw-gradient-from: var(--theme-primary) !important;
+    --tw-gradient-to: rgb(255 255 255 / 0) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+  }
+  
+  [data-theme] .to-purple-600,
+  [data-theme] .to-cyan-500 {
+    --tw-gradient-to: var(--theme-primary-dark) !important;
+  }
+  
+  [data-theme] .bg-gradient-to-r.from-purple-500,
+  [data-theme] .bg-gradient-to-r.from-purple-400 {
+    background-image: linear-gradient(to right, var(--theme-primary), var(--theme-primary-dark)) !important;
+  }
+  
+  /* Override border colors */
+  [data-theme] .border-orange-500\/20,
+  [data-theme] .border-purple-500\/20 {
+    border-color: var(--theme-border-primary) !important;
+  }
+  
+  /* Override shadow colors - use subtle neutral shadows */
+  [data-theme] .shadow-orange-500\/20,
+  [data-theme] .shadow-orange-500\/30,
+  [data-theme] .shadow-purple-500\/30 {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  }
+  
+  /* Override glow effects */
+  [data-theme] .from-orange-500\/20,
+  [data-theme] .from-purple-500\/20,
+  [data-theme] .from-purple-500\/10 {
+    --tw-gradient-from: rgba(var(--theme-primary-rgb), 0.1) !important;
+  }
+  
+  [data-theme] .to-orange-600\/20,
+  [data-theme] .to-purple-600\/20,
+  [data-theme] .to-cyan-500\/10 {
+    --tw-gradient-to: rgba(var(--theme-primary-rgb), 0.05) !important;
+  }
+  
+  /* Override hardcoded #FF7619 orange color */
+  [data-theme] .bg-\[\#FF7619\],
+  [data-theme] .border-\[\#FF7619\] {
+    background-color: var(--theme-primary) !important;
+    border-color: var(--theme-primary) !important;
+  }
+  
+  [data-theme] .text-\[\#FF7619\] {
+    color: var(--theme-primary) !important;
+  }
+  
+  [data-theme] .bg-\[\#FF7619\]\/10 {
+    background-color: rgba(var(--theme-primary-rgb), 0.1) !important;
+  }
+  
+  [data-theme] .focus\:border-\[\#FF7619\]\/50:focus {
+    border-color: rgba(var(--theme-primary-rgb), 0.5) !important;
+  }
+  
+  [data-theme] .focus\:ring-\[\#FF7619\]\/20:focus {
+    --tw-ring-color: rgba(var(--theme-primary-rgb), 0.2) !important;
+  }
+  
+  [data-theme] .focus\:ring-\[\#FF7619\]\/50:focus {
+    --tw-ring-color: rgba(var(--theme-primary-rgb), 0.5) !important;
+  }
+  
+  [data-theme] .hover\:bg-\[\#ff8b3d\]:hover {
+    background-color: var(--theme-primary-light) !important;
+  }
+  
+  [data-theme] .data-\[state\=active\]\:bg-\[\#FF7619\][data-state="active"] {
+    background-color: var(--theme-primary) !important;
+  }
+  
+  /* Override Tailwind purple classes */
+  [data-theme] .bg-purple-500,
+  [data-theme] .bg-purple-400,
+  [data-theme] .bg-purple-600 {
+    background-color: var(--theme-primary) !important;
+  }
+  
+  [data-theme] .text-purple-500,
+  [data-theme] .text-purple-400,
+  [data-theme] .text-purple-600 {
+    color: var(--theme-primary) !important;
+  }
+  
+  [data-theme] .border-purple-500,
+  [data-theme] .border-purple-400,
+  [data-theme] .border-purple-600 {
+    border-color: var(--theme-primary) !important;
+  }
+  
+  /* Override Tailwind orange classes */
+  [data-theme] .bg-orange-500,
+  [data-theme] .bg-orange-400,
+  [data-theme] .bg-orange-600,
+  [data-theme] .bg-orange-200 {
+    background-color: var(--theme-primary) !important;
+  }
+  
+  [data-theme] .text-orange-500,
+  [data-theme] .text-orange-400,
+  [data-theme] .text-orange-600 {
+    color: var(--theme-primary) !important;
+  }
+  
+  [data-theme] .border-orange-500,
+  [data-theme] .border-orange-400,
+  [data-theme] .border-orange-600 {
+    border-color: var(--theme-primary) !important;
+  }
+  
+  /* Override ring colors */
+  [data-theme] .ring-orange-500,
+  [data-theme] .ring-purple-500,
+  [data-theme] .ring-blue-500 {
+    --tw-ring-color: var(--theme-primary) !important;
+  }
+  
+  /* Override shadow colors - use subtle neutral shadows */
+  [data-theme] .shadow-orange-500,
+  [data-theme] .shadow-purple-500 {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  }
+  
+  /* Override header background gradient */
+  [data-theme] .bg-gradient-to-r.from-\[\#0a0a0f\]\/95 {
+    background-image: linear-gradient(to right, var(--theme-bg-page), var(--theme-bg-card), var(--theme-bg-page)) !important;
+  }
+  
+  /* Override card backgrounds */
+  [data-theme] .border-\[\#1a1a2e\] {
+    border-color: var(--theme-bg-card) !important;
+  }
+  
+  [data-theme] .bg-\[\#1a1a2e\]\/50,
+  [data-theme] .bg-\[\#1a1a2e\]\/60,
+  [data-theme] .bg-\[\#1a1a2e\]\/70,
+  [data-theme] .bg-\[\#1a1a2e\]\/80 {
+    background-color: var(--theme-bg-card) !important;
+  }
+  
+  /* Override ALL inline boxShadow styles with orange/theme colors */
+  [data-theme] [style*="boxShadow"] {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  }
+  
+  /* Keep essential shadows only on specific elements */
+  [data-theme] button[style*="boxShadow"]:hover,
+  [data-theme] .shadow-essential {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  }
+
+/* EXCEPTION: Allow resource type badges to keep their original colors */
+.resource-type-badge-folder {
+  color: #FF7619 !important;
+}
+
+.resource-type-badge-file {
+  color: #3b82f6 !important;
+}
+
+/* Sidebar tooltip text visibility - HIGHEST PRIORITY */
+.sidebar-tooltip.tooltip-white,
+.sidebar-tooltip.tooltip-white *,
+.sidebar-tooltip.tooltip-white span,
+.sidebar-tooltip.tooltip-white p {
+  color: #000000 !important;
+}
+
+.sidebar-tooltip.tooltip-dark,
+.sidebar-tooltip.tooltip-dark *,
+.sidebar-tooltip.tooltip-dark span,
+.sidebar-tooltip.tooltip-dark p {
+  color: #ffffff !important;
+}
+
+.sidebar-tooltip.tooltip-white .text-xs {
+  color: #4b5563 !important;
+}
+
+.sidebar-tooltip.tooltip-dark .text-xs {
+  color: #9ca3af !important;
+}
+
+/* Override any theme-specific rules for tooltips */
+[data-theme="white"] .sidebar-tooltip.tooltip-white {
+  background-color: #f3f4f6 !important;
+  border-color: #d1d5db !important;
+}
+
+[data-theme="green"] .sidebar-tooltip.tooltip-dark,
+[data-theme="blue"] .sidebar-tooltip.tooltip-dark {
+  background-color: #1a1a2e !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* White theme specific styles - Add greyish shadows to boxes */
+[data-theme="white"] .bg-\[\#1a1a2e\]\/60,
+[data-theme="white"] [style*="var(--theme-bg-card)"],
+[data-theme="white"] .rounded-2xl,
+[data-theme="white"] .rounded-3xl {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Add shadow to card-like elements in white theme */
+[data-theme="white"] aside,
+[data-theme="white"] header,
+[data-theme="white"] .backdrop-blur-xl {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Ensure sidebar icons are visible in white theme */
+[data-theme="white"] aside button:not([style*="backgroundColor"]) {
+  color: #4b5563 !important;
+}
+
+[data-theme="white"] aside button:hover:not([style*="backgroundColor"]) {
+  color: #111827 !important;
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+/* White theme dropdown menu fixes */
+[data-theme="white"] [data-slot="dropdown-menu-content"] {
+  background-color: #f3f4f6 !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #111827 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="white"] [data-slot="dropdown-menu-item"] {
+  color: #111827 !important;
+}
+
+[data-theme="white"] [data-slot="dropdown-menu-item"]:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="white"] [data-slot="dropdown-menu-item"] svg {
+  color: #4b5563 !important;
+}
+
+[data-theme="white"] [data-slot="dropdown-menu-separator"] {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Fix text colors in white theme dropdown */
+[data-theme="white"] [data-slot="dropdown-menu-content"] p,
+[data-theme="white"] [data-slot="dropdown-menu-content"] span {
+  color: #111827 !important;
+}
+
+[data-theme="white"] [data-slot="dropdown-menu-content"] .text-gray-400,
+[data-theme="white"] [data-slot="dropdown-menu-content"] .text-xs {
+  color: #6b7280 !important;
+}
+
+/* White theme toast/sonner notification fixes */
+[data-theme="white"] [data-sonner-toast] {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #111827 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1) !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-title] {
+  color: #111827 !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-description] {
+  color: #4b5563 !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-icon] {
+  color: #111827 !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-button] {
+  background-color: #f3f4f6 !important;
+  color: #111827 !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-button]:hover {
+  background-color: #e5e7eb !important;
+}
+
+/* Fix all text inside toast */
+[data-theme="white"] [data-sonner-toast] * {
+  color: #111827 !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-close-button] {
+  background-color: transparent !important;
+  color: #6b7280 !important;
+}
+
+[data-theme="white"] [data-sonner-toast] [data-close-button]:hover {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+  color: #111827 !important;
+}
+
+}
+
+/* Forgot password link - force orange color */
+.forgot-password-link {
+  color: #FF7619 !important;
+}
+
+.forgot-password-link:hover {
+  color: rgba(255, 118, 25, 0.8) !important;
+}
+
+/* Override theme CSS for forgot password link */
+[data-theme] .forgot-password-link,
+[data-theme="white"] .forgot-password-link,
+[data-theme="green"] .forgot-password-link,
+[data-theme="blue"] .forgot-password-link {
+  color: #FF7619 !important;
+}
+
+/* Force user avatar initials to be white */
+[data-theme] header [style*="var(--theme-accent)"] {
+  color: #ffffff !important;
+}
+
+[data-theme] header [style*="var(--theme-accent)"] span {
+  color: #ffffff !important;
+}
+
+/* Ensure sidebar icons are always visible */
+aside button svg {
+  opacity: 1 !important;
+}
+
+aside button:not([style*="backgroundColor"]) svg {
+  color: var(--theme-text-secondary) !important;
+}
+
+[data-theme="white"] aside button:not([style*="backgroundColor"]) svg {
+  color: #4b5563 !important;
+}

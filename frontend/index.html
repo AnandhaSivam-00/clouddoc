@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/image.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudDoc</title>
+
+  <!-- SEO and General Website Description -->
+  <meta name="description" content="Storing the organisations internal files securely and providing a platform for the employees to share the files and collaborate on the files." />
+  <meta name="keywords"
+    content="g-drive alternative onedrive alternative, cloud storage, file sharing, secure storage, document management, collaboration platform, cloud-based file storage, online file sharing, secure document storage, team collaboration tools internal secure portal" />
+  <link rel="canonical" href="https://clouddoc.themarginz.com/">
+  <meta name="author" content="Developers: Anandhasivam V S, Avinesh M R and BharathRaj M From Full-Stack Team" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Secure File Portal aka CloudDoc" />
+  <meta property="og:description" content="Storing the organisations internal files securely and providing a platform for the employees to share the files and collaborate on the files." />
+  <meta property="og:url" content="https://clouddoc.themarginz.com/" />
+  <meta property="og:image"
+    content="https://res.cloudinary.com/dajfzeebr/image/upload/v1758707789/MARGIN_LOGO_1_t1zsrm_c_crop_ar_16_9_zl9akr_c_crop_w_1200_h_480_wrebti.png" />
+  <meta property="og:image:alt" content="Banner for CloudDoc" />
+
+  <!-- X (formally known as Twitter) Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Secure File Portal aka CloudDoc" />
+  <meta name="twitter:description" content="Storing the organisations internal files securely and providing a platform for the employees to share the files and collaborate on the files." />
+  <meta name="twitter:image"
+    content="https://res.cloudinary.com/dajfzeebr/image/upload/v1758707789/MARGIN_LOGO_1_t1zsrm_c_crop_ar_16_9_zl9akr_c_crop_w_1200_h_480_wrebti.png" />
+  <meta name="twitter:image:alt" content="Banner for CloudDoc" />
+
+  <!-- Enabling the cache of the data to avoid the multiple loading of the same contents -->
+  <meta http-equiv="Cache-Control" content="public, max-age=31536000">
+
+  <!-- Apply theme immediately to prevent flash -->
+  <script>
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('theme-color') || 'green';
+        console.log('🎨 [index.html] Applying saved theme:', savedTheme);
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        
+        // Apply basic theme colors immediately
+        const themes = {
+          green: {
+            primary: '#10b981',
+            bgPage: '#0a0f0a',
+            bgCard: '#0d1410',
+            textPrimary: '#e0f2e9'
+          },
+          blue: {
+            primary: '#FF7619',
+            bgPage: '#0a0a0f',
+            bgCard: '#1a1a2e',
+            textPrimary: '#e0f2fe'
+          },
+          white: {
+            primary: '#4b5563',
+            bgPage: '#f9fafb',
+            bgCard: '#ffffff',
+            textPrimary: '#111827'
+          }
+        };
+        
+        const theme = themes[savedTheme] || themes.green;
+        const root = document.documentElement;
+        root.style.setProperty('--theme-primary', theme.primary);
+        root.style.setProperty('--theme-bg-page', theme.bgPage);
+        root.style.setProperty('--theme-bg-card', theme.bgCard);
+        root.style.setProperty('--theme-text-primary', theme.textPrimary);
+        document.body.style.backgroundColor = theme.bgPage;
+      } catch (e) {
+        console.error('Failed to apply theme:', e);
+      }
+    })();
+  </script>
+
+  <!-- This is the redirection script (if sometime it breaks, just remove it, if it breaks the link)-->
+  <script>
+    if(window.location.hostname.startsWith("www.")) {
+      window.location.replace(
+        window.location.href.replace("://www.", "://")
+      );
+    }
+  </script>
+
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

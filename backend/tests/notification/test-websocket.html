@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSocket Notification Test</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    #notifications { 
+      border: 1px solid #ccc; 
+      padding: 10px; 
+      margin-top: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .notification {
+      padding: 10px;
+      margin: 5px 0;
+      background: #f0f7ff;
+      border-left: 4px solid #3b82f6;
+    }
+    .success { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <h1>🔔 CloudDoc Notification Test</h1>
+  
+  <div>
+    <label>JWT Token:</label><br>
+    <input type="text" id="token" style="width: 100%; padding: 8px;" 
+           placeholder="Paste your JWT token here">
+    <button onclick="connect()" style="margin-top: 10px; padding: 10px 20px;">
+      Connect to WebSocket
+    </button>
+    <button onclick="disconnect()" style="margin-top: 10px; padding: 10px 20px;">
+      Disconnect
+    </button>
+  </div>
+
+  <div id="status" style="margin-top: 20px; font-weight: bold;"></div>
+  
+  <div id="notifications"></div>
+
+  <script>
+    let socket = null;
+
+    function updateStatus(message, isError = false) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = isError ? 'error' : 'success';
+    }
+
+    function addNotification(notification) {
+      const container = document.getElementById('notifications');
+      const div = document.createElement('div');
+      div.className = 'notification';
+      div.innerHTML = `
+        <strong>${notification.performerName}</strong> ${notification.message}
+        <br>
+        <small>Action: ${notification.action} | Time: ${new Date(notification.timestamp).toLocaleString()}</small>
+      `;
+      container.insertBefore(div, container.firstChild);
+    }
+
+    function connect() {
+      const token = document.getElementById('token').value;
+      
+      if (!token) {
+        updateStatus('❌ Please enter a JWT token', true);
+        return;
+      }
+
+      if (socket?.connected) {
+        updateStatus('⚠️ Already connected');
+        return;
+      }
+
+      updateStatus('🔄 Connecting...');
+
+      socket = io('http://localhost:5000', {
+        auth: { token },
+        transports: ['websocket', 'polling']
+      });
+
+      socket.on('connected', (data) => {
+        updateStatus('✅ Connected successfully!');
+        console.log('Connected:', data);
+      });
+
+      socket.on('notification:new', (notification) => {
+        console.log('New notification:', notification);
+        addNotification(notification);
+        
+        // Show browser notification if permitted
+        if (Notification.permission === 'granted') {
+          new Notification('CloudDoc', {
+            body: notification.message
+          });
+        }
+      });
+
+      socket.on('connect_error', (error) => {
+        updateStatus('❌ Connection Error: ' + error.message, true);
+        console.error('Connection error:', error);
+      });
+
+      socket.on('disconnect', (reason) => {
+        updateStatus('⚠️ Disconnected: ' + reason);
+        console.log('Disconnected:', reason);
+      });
+    }
+
+    function disconnect() {
+      if (socket) {
+        socket.disconnect();
+        socket = null;
+        updateStatus('Disconnected');
+      }
+    }
+
+    // Request notification permission
+    if ('Notification' in window) {
+      Notification.requestPermission();
+    }
+  </script>
+</body>
+</html>

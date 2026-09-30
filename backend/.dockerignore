@@ -1,0 +1,32 @@
+#Node dependencies
+node_modules
+
+# Environment Files
+.env
+.env.*
+
+# # Build Output
+# dist
+# Build
+# out
+# coverage
+
+# Git
+.git
+.gitignore
+
+# Test
+tests
+__tests__
+*.test.*
+
+# Logs
+logs
+*.log
+
+# Documentation
+README.md
+docs
+
+# Docker
+Dockerfile

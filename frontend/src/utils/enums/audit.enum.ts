@@ -1,0 +1,62 @@
+// Audit Action Types
+export enum AuditAction {
+    // File Actions
+    FILE_UPLOAD = 'FILE_UPLOAD',
+    FILE_DOWNLOAD = 'FILE_DOWNLOAD',
+    FILE_VIEW = 'FILE_VIEW',
+    FILE_DELETE = 'FILE_DELETE',
+    FILE_HARD_DELETE = 'FILE_HARD_DELETE',
+    FILE_UPDATE = 'FILE_UPDATE',
+    FILE_RENAME = 'FILE_RENAME',
+    FILE_MOVE = 'FILE_MOVE',
+    FILE_SHARE = 'FILE_SHARE',
+    FILE_PERMISSION_UPDATE = 'FILE_PERMISSION_UPDATE',
+
+    // Folder Actions
+    FOLDER_CREATE = 'FOLDER_CREATE',
+    FOLDER_UPDATE = 'FOLDER_UPDATE',
+    FOLDER_RENAME = 'FOLDER_RENAME',
+    FOLDER_DELETE = 'FOLDER_DELETE',
+    FOLDER_HARD_DELETE = 'FOLDER_HARD_DELETE',
+    FOLDER_MOVE = 'FOLDER_MOVE',
+    FOLDER_PERMISSION_UPDATE = 'FOLDER_PERMISSION_UPDATE',
+
+    // User Actions
+    USER_CREATE = 'USER_CREATE',
+    USER_UPDATE = 'USER_UPDATE',
+    USER_DELETE = 'USER_DELETE',
+
+    // Permission Actions
+    PERMISSION_GRANT = 'PERMISSION_GRANT',
+    PERMISSION_REVOKE = 'PERMISSION_REVOKE',
+    PERMISSION_UPDATE = 'PERMISSION_UPDATE',
+    PERMISSION_DENIED = 'PERMISSION_DENIED',
+
+    // Authentication Actions
+    LOGIN_SUCCESS = 'LOGIN_SUCCESS',
+    LOGIN_FAILURE = 'LOGIN_FAILURE',
+    LOGOUT = 'LOGOUT',
+    TOKEN_REFRESH = 'TOKEN_REFRESH',
+
+    // Organisation operations
+    ORGANISATION_DELETE = 'ORGANISATION_DELETE',
+    ORGANISATION_UPDATE = 'ORGANISATION_UPDATE',
+    ORGANISATION_CREATE = 'ORGANISATION_CREATE'
+}
+
+// Indicator - Resource Types
+export enum ResourceType {
+    FILE = 'file',
+    FOLDER = 'folder',
+    USER = 'user',
+    PERMISSION = 'permission',
+    AUTH = 'auth',
+    ORGANISATION = 'organisation'
+}
+
+// Indicator - Operation Status
+export enum OperationStatus {
+    SUCCESS = 'success',
+    FAILURE = 'failure',
+    PARTIAL = 'partial'
+}

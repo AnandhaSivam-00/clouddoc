@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Folder Upload Test</title>
+</head>
+<body>
+
+  <h3>Upload Files or Folder</h3>
+
+  <!-- File upload -->
+  <button onclick="pickFiles()">Upload Files</button>
+  <input
+    type="file"
+    id="fileInputFiles"
+    multiple
+    hidden
+  />
+
+  <br><br>
+
+  <!-- Folder upload -->
+  <button onclick="pickFolder()">Upload Folder</button>
+  <input
+    type="file"
+    id="fileInputFolder"
+    webkitdirectory
+    directory
+    multiple
+    hidden
+  />
+
+  <br><br>
+
+  <button onclick="upload()">Send to Backend</button>
+
+  <script>
+    let selectedFiles = [];
+    let uploadType = "files";
+
+    const fileInputFiles = document.getElementById("fileInputFiles");
+    const fileInputFolder = document.getElementById("fileInputFolder");
+
+    function pickFiles() {
+      uploadType = "files";
+      fileInputFiles.value = "";
+      fileInputFiles.click();
+    }
+
+    function pickFolder() {
+      uploadType = "folder";
+      fileInputFolder.value = "";
+      fileInputFolder.click();
+    }
+
+    fileInputFiles.addEventListener("change", (e) => {
+      selectedFiles = Array.from(e.target.files);
+      console.log("Selected files:", selectedFiles.map(f => f.name));
+    });
+
+    fileInputFolder.addEventListener("change", (e) => {
+      selectedFiles = Array.from(e.target.files);
+      console.log(
+        "Selected folder paths:",
+        selectedFiles.map(f => f.webkitRelativePath)
+      );
+    });
+
+    async function upload() {
+      if (selectedFiles.length === 0) {
+        alert("No files selected");
+        return;
+      }
+
+      const formData = new FormData();
+
+      selectedFiles.forEach(file => {
+        // 🔴 THIS IS THE MOST IMPORTANT LINE
+        formData.append(
+          "files",
+          file,
+          file.webkitRelativePath || file.name
+        );
+      });
+
+      formData.append("isFolder", uploadType === "folder" ? "true" : "false");
+
+      const res = await fetch("http://localhost:5000/api/v1/file/upload", {
+        method: "POST",
+        body: formData,
+        credentials: "include"
+      });
+
+      const data = await res.json();
+      console.log("Response:", data);
+      alert("Upload finished. Check backend logs & DB.");
+    }
+  </script>
+
+</body>
+</html>
